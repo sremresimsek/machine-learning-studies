@@ -1,25 +1,22 @@
 # Machine Learning Studies
 
-**Guided ML coursework & practical notebooks** · Python · pandas · NumPy · scikit-learn
+**Python · pandas · NumPy · scikit-learn · XGBoost · LightGBM · FastAPI**
 
-This repository collects the machine-learning exercises I practiced while following a course. It covers regression, classification, tree-based ensembles, data preprocessing, evaluation and a small model-serving example.
+I use this repository to keep my machine learning course exercises in one place. I practiced regression, classification, ensemble methods, regularization, preprocessing and model evaluation on different datasets.
 
-**Scope and ownership:** These notebooks are **guided learning exercises**, not a collection of independently designed, production-ready ML projects. The code and historical results are preserved as learning material, with explanatory notes and targeted corrections. I use them to strengthen my understanding before developing independent end-to-end projects.
+I also worked through customer churn and online retail examples and served an SVR model through a local FastAPI application.
 
 ## Topics
 
-| Area | Contents |
+| Area | Topics |
 | --- | --- |
-| Supervised learning | Linear/polynomial/logistic regression, KNN, SVM, decision trees |
-| Ensembles | Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM |
+| Regression and classification | Linear, polynomial and logistic regression, KNN, SVM, decision trees |
+| Ensemble methods | Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM |
 | Regularization | Ridge, Lasso, ElasticNet |
-| Preprocessing | Feature scaling, missing-data examples, encoding in modeling notebooks |
-| Evaluation | Train/test split, confusion matrices, classification metrics, regression metrics, hyperparameter search |
-| Model serving | [`mlops/deploy_1`](mlops/deploy_1/README.md): FastAPI diamond-price prediction demo |
+| Preprocessing and evaluation | Scaling, encoding, train/test splits, evaluation metrics, hyperparameter search |
+| Model serving | [Diamond Price Prediction](mlops/deploy_1/README.md) |
 
-## Study notebooks
-
-The links below refer to the original folder names, retained to avoid breaking code paths. Each notebook starts with a brief description. To run the examples, open a notebook from its own folder so relative paths to data files resolve correctly.
+## Notebooks
 
 ### AdaBoost
 
@@ -43,11 +40,11 @@ The links below refer to the original folder names, retained to avoid breaking c
 
 ### Linear Regression
 
-- [`lineer_regression/mpg_linear_regression/mpg_lr.ipynb`](lineer_regression/mpg_linear_regression/mpg_lr.ipynb)
-- [`lineer_regression/multiple_grades/multiple_linear_regression.ipynb`](lineer_regression/multiple_grades/multiple_linear_regression.ipynb)
-- [`lineer_regression/study_score/simple_linear_regression.ipynb`](lineer_regression/study_score/simple_linear_regression.ipynb)
-- [`lineer_regression/tips_linear_regression/size_linear_regression.ipynb`](lineer_regression/tips_linear_regression/size_linear_regression.ipynb)
-- [`lineer_regression/tips_linear_regression/tips_multiple_linear_regression.ipynb`](lineer_regression/tips_linear_regression/tips_multiple_linear_regression.ipynb)
+- [`linear_regression/mpg_linear_regression/mpg_lr.ipynb`](linear_regression/mpg_linear_regression/mpg_lr.ipynb)
+- [`linear_regression/multiple_grades/multiple_linear_regression.ipynb`](linear_regression/multiple_grades/multiple_linear_regression.ipynb)
+- [`linear_regression/study_score/simple_linear_regression.ipynb`](linear_regression/study_score/simple_linear_regression.ipynb)
+- [`linear_regression/tips_linear_regression/size_linear_regression.ipynb`](linear_regression/tips_linear_regression/size_linear_regression.ipynb)
+- [`linear_regression/tips_linear_regression/tips_multiple_linear_regression.ipynb`](linear_regression/tips_linear_regression/tips_multiple_linear_regression.ipynb)
 
 ### Logistic Regression / KNN / SVM
 
@@ -84,8 +81,8 @@ The links below refer to the original folder names, retained to avoid breaking c
 
 ### Applied data studies
 
-- [`stuides/online_retail/main.ipynb`](stuides/online_retail/main.ipynb)
-- [`stuides/telco_customer_churn/main.ipynb`](stuides/telco_customer_churn/main.ipynb)
+- [`studies/online_retail/main.ipynb`](studies/online_retail/main.ipynb)
+- [`studies/telco_customer_churn/main.ipynb`](studies/telco_customer_churn/main.ipynb)
 
 ### Vehicle data analysis
 
@@ -96,17 +93,12 @@ The links below refer to the original folder names, retained to avoid breaking c
 - [`xgboost/classifier/main.ipynb`](xgboost/classifier/main.ipynb)
 - [`xgboost/regressor/main.ipynb`](xgboost/regressor/main.ipynb)
 
-## Getting started
+## Running the notebooks
 
-1. Create and activate a Python virtual environment (Python 3.11/3.12 may be a practical starting point, but exact compatibility is **not guaranteed**).
-2. Install the main notebook dependencies: `python -m pip install -r requirements-notebooks.txt`.
-3. Open Jupyter: `python -m jupyter notebook`.
-4. Navigate into the desired notebook's directory and run cells in order. Some notebooks may need additional adjustments depending on installed package versions.
-5. To run the FastAPI example, follow [`mlops/deploy_1/README.md`](mlops/deploy_1/README.md).
+1. Create and activate a Python virtual environment.
+2. Install the dependencies: `python -m pip install -r requirements-notebooks.txt`.
+3. Start Jupyter: `python -m jupyter notebook`.
+4. Download the required datasets and place them next to the corresponding notebooks as described in [DATA_SOURCES.md](DATA_SOURCES.md).
+5. Run the notebook cells in order.
 
-### Data and reproducibility
-
-- Some saved notebook outputs are **historical**, and were not all regenerated. Evaluation cells with corrected metric argument order have their old outputs cleared.
-- The unfinished `mlops/deploy_2` has intentionally been excluded.
-- This cleanup does not establish independent test-set validity or remove all possible data leakage in the original exercises.
-- Dataset files are excluded from this repository. To reproduce the notebooks, download the corresponding datasets separately and place them in the expected directories.
+These are guided learning exercises. Some saved outputs are from earlier runs, so rerun the relevant notebook before comparing model results. Package compatibility may vary. For the local prediction app, see its [README](mlops/deploy_1/README.md).
